@@ -9,11 +9,13 @@
   <title>Bubble Blast Gourdes</title>
 
   <script>
-    window.firebaseConfig = {
+        window.firebaseConfig = {
       apiKey: "AIzaSyCWIv1oPuyvnJpwJhuwId5qYE5sZ0Udo_w",
-          authDomain: "bubble-blast--gourgdes.firebaseapp.com",
+      authDomain: "bubble-blast--gourgdes.firebaseapp.com",
       projectId: "bubble-blast--gourgdes",
       storageBucket: "bubble-blast--gourgdes.firebasestorage.app",
+      messagingSenderId: "37688262207",
+      appId: "1:37688262207:web:cc5681f391c14ad890028a"
     };
   </script>
 

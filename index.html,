@@ -1,6 +1,3 @@
-Voici le code complet et prêt à copier-coller de **`index.html`** (incluant la capture tactile optimisée pour petits écrans et la création de compte sans conflit de synchronisation) :
-
-```html
 <!doctype html>
 <html lang="ht" class="dark">
 <head>
@@ -11,24 +8,19 @@ Voici le code complet et prêt à copier-coller de **`index.html`** (incluant la
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Bubble Blast Gourdes</title>
 
-  <!-- ===================================================================== -->
-  <!-- 🔧 CONFIGURATION FIREBASE : REMPLACEZ LES VALEURS CI-DESSOUS         -->
-  <!-- ===================================================================== -->
   <script>
     window.firebaseConfig = {
-      apiKey: "REMPLACER_PAR_VOTRE_API_KEY",
-      authDomain: "REMPLACER_PAR_VOTRE_PROJET.firebaseapp.com",
-      projectId: "REMPLACER_PAR_VOTRE_PROJET_ID",
-      storageBucket: "REMPLACER_PAR_VOTRE_PROJET.firebasestorage.app",
-      messagingSenderId: "REMPLACER_PAR_VOTRE_SENDER_ID",
-      appId: "REMPLACER_PAR_VOTRE_APP_ID"
+      apiKey: "AIzaSyCWIv1oPuyvnJpwJhuwId5qYE5sZ0Udo_w",
+      authDomain: "bubble-blast--gourgdes.firebaseapp.com",
+      projectId: "bubble-blast--gourgdes",
+      storageBucket: "bubble-blast--gourgdes.firebasestorage.app",
+      messagingSenderId: "37688262207",
+      appId: "1:37688262207:web:cc5681f391c14ad890028a"
     };
   </script>
 
-  <!-- Icône PWA intégrée -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23090414'/%3E%3Ccircle cx='44' cy='46' r='22' fill='%23ec4899'/%3E%3Ccircle cx='84' cy='46' r='22' fill='%2322d3ee'/%3E%3Ccircle cx='64' cy='82' r='24' fill='%23facc15'/%3E%3C/svg%3E" />
 
-  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -42,7 +34,6 @@ Voici le code complet et prêt à copier-coller de **`index.html`** (incluant la
     };
   </script>
 
-  <!-- React 18 + Babel Standalone via CDN -->
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
@@ -80,7 +71,6 @@ Voici le code complet et prêt à copier-coller de **`index.html`** (incluant la
 <body class="bg-[#090414] text-white antialiased overflow-x-hidden">
   <div id="root"></div>
 
-  <!-- Firebase SDK via CDN (ESM) -->
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
     import {
@@ -165,7 +155,6 @@ Voici le code complet et prêt à copier-coller de **`index.html`** (incluant la
     window.dispatchEvent(new Event('fb-ready'));
   </script>
 
-  <!-- Manifest PWA dynamique pour installation écran d'accueil -->
   <script>
     (function () {
       try {
@@ -193,7 +182,6 @@ Voici le code complet et prêt à copier-coller de **`index.html`** (incluant la
     })();
   </script>
 
-  <!-- APPLICATION REACT COMPLÈTE -->
   <script type="text/babel">
     const { useState, useEffect, useRef, useCallback, useContext, createContext } = React;
 
@@ -201,7 +189,6 @@ Voici le code complet et prêt à copier-coller de **`index.html`** (incluant la
     const LIFE_REGEN_MS = 20 * 60 * 1000;
     const MAX_LIVES = 5;
 
-    // ==================== ICÔNES SVG LÉGÈRES ====================
     const Svg = ({ d, className = 'w-5 h-5', fill = 'none' }) => (
       <svg viewBox="0 0 24 24" fill={fill} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
         {d}
@@ -231,7 +218,6 @@ Voici le code complet et prêt à copier-coller de **`index.html`** (incluant la
       Back: (p) => <Svg {...p} d={<><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></>} />
     };
 
-    // ==================== TRADUCTIONS HT / FR ====================
     const translations = {
       ht: {
         appName: 'Bubble Blast Gourdes',
@@ -525,7 +511,6 @@ Voici le code complet et prêt à copier-coller de **`index.html`** (incluant la
       }
     };
 
-    // ==================== MOTEUR AUDIO WEB AUDIO API ====================
     const sound = {
       ctx: null,
       muted: localStorage.getItem('bb_muted') === '1',
@@ -572,7 +557,6 @@ Voici le code complet et prêt à copier-coller de **`index.html`** (incluant la
       lose() { [360, 300, 220].forEach((f, i) => setTimeout(() => this.tone(f, 0.2, 'sawtooth', 0.12), i * 120)); this.vibrate([40, 30, 40]); }
     };
 
-    // ==================== UTILITAIRES TEMPS & APPAREIL ====================
     function getHaitiDateKey(date = new Date()) {
       return new Intl.DateTimeFormat('en-CA', {
         timeZone: 'America/Port-au-Prince',
@@ -684,7 +668,6 @@ Voici le code complet et prêt à copier-coller de **`index.html`** (incluant la
       };
     }
 
-    // ==================== CONTEXTE GLOBAL ====================
     const AppContext = createContext(null);
     const useApp = () => useContext(AppContext);
 
@@ -781,7 +764,6 @@ Voici le code complet et prêt à copier-coller de **`index.html`** (incluant la
         return uData;
       }, []);
 
-      // Chargement Config + Auth (Point unique de création profil sans race condition)
       useEffect(() => {
         if (!fb) return;
         const useDemo = demoMode || !fb.configured;
@@ -1158,7 +1140,6 @@ Voici le code complet et prêt à copier-coller de **`index.html`** (incluant la
       );
     }
 
-    // ==================== COMPOSANT PUB (ADSENSE / APERÇU) ====================
     function AdSlot({ open, onClose, onReward, rewardLabel }) {
       const { appConfig, userDoc, recordAdWatched, t } = useApp();
       const [sec, setSec] = useState(5);
@@ -1236,7 +1217,6 @@ Voici le code complet et prêt à copier-coller de **`index.html`** (incluant la
       );
     }
 
-    // ==================== MOTEUR JEU BUBBLE BLAST (CANVAS 60FPS) ====================
     const CW = 360, CH = 500, BR = 19, DIAM = 38, ROW_H = 33, TOP_Y = 26, MAX_ROWS = 12, SX = 180, SY = CH - 34;
     const BCOLORS = [
       { id: 0, fill: '#ec4899', light: '#fbcfe8', dark: '#831843' },
@@ -1452,7 +1432,6 @@ Voici le code complet et prêt à copier-coller de **`index.html`** (incluant la
             } else { st.combo = 0; sound.tap(); }
           }
 
-          // Bulles orphelines
           let dropped = 0;
           const conn = new Set(), qc = [];
           for (let c0 = 0; c0 < rowCols(0); c0++) if (st.grid[0][c0]) { conn.add(`0,${c0}`); qc.push([0, c0]); }
@@ -1673,7 +1652,6 @@ Voici le code complet et prêt à copier-coller de **`index.html`** (incluant la
       );
     }
 
-    // ==================== MODALES QUOTIDIENNES (COFFRE & ROUE) ====================
     function DailyModal({ open, onClose }) {
       const { userDoc, appConfig, patchUser, awardPoints, t, showToast } = useApp();
       const [adOpen, setAdOpen] = useState(false);
@@ -1809,7 +1787,6 @@ Voici le code complet et prêt à copier-coller de **`index.html`** (incluant la
       );
     }
 
-    // ==================== ÉCRAN CONNEXION / INSCRIPTION ====================
     function AuthScreen() {
       const { fb, t, lang, toggleLang, loginWithEmail, registerWithEmail, loginWithGoogle, loginDemo, setDemoMode } = useApp();
       const [isReg, setIsReg] = useState(false);
@@ -1897,7 +1874,6 @@ Voici le code complet et prêt à copier-coller de **`index.html`** (incluant la
       );
     }
 
-    // ==================== PAGES UTILISATEUR ====================
     function PlayPage() {
       const { userDoc, patchUser, awardPoints, triggerLevel5ReferralIfAny, t, showToast } = useApp();
       const [muted, setMuted] = useState(sound.muted);
@@ -2001,850 +1977,4 @@ Voici le code complet et prêt à copier-coller de **`index.html`** (incluant la
           {result && (
             <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
               <div className="neon-card w-full max-w-sm rounded-3xl p-6 text-center space-y-4">
-                <h2 className={`text-2xl font-black ${result.won ? 'text-amber-300' : 'text-rose-400'}`}>{result.won ? t.play.winTitle : t.play.loseTitle}</h2>
-                {result.won && (
-                  <>
-                    <div className="flex justify-center gap-2">
-                      {[1, 2, 3].map(s => <Icons.Star key={s} filled={s <= result.stars} className={`w-9 h-9 ${s <= result.stars ? 'text-amber-400' : 'text-purple-800'}`} />)}
-                    </div>
-                    <div className="bg-black/35 rounded-2xl p-3 border border-purple-500/30">
-                      <div className="text-xs text-purple-200">{t.play.pointsEarned}</div>
-                      <div className="text-2xl font-black text-emerald-400">+{doubled ? result.points * 2 : result.points} pts</div>
-                    </div>
-                    {!doubled && result.points > 0 && (
-                      <button onClick={() => setAdMode('double')} className="gold-btn w-full py-3 rounded-2xl font-bold text-slate-950 flex items-center justify-center gap-2 text-sm">
-                        <Icons.Tv className="w-4 h-4" /><span>{t.play.doublePointsAd}</span>
-                      </button>
-                    )}
-                  </>
-                )}
-                <button onClick={() => { setResult(null); setGameKey(k => k + 1); }} className="neon-btn w-full py-3.5 rounded-2xl font-bold text-base">
-                  {result.won ? t.play.nextLevel : t.play.retry}
-                </button>
-              </div>
-            </div>
-          )}
-
-          <DailyModal open={dailyOpen} onClose={() => setDailyOpen(false)} />
-          <LuckyWheelModal open={wheelOpen} onClose={() => setWheelOpen(false)} />
-          <AdSlot
-            open={Boolean(adMode)}
-            onClose={() => setAdMode(null)}
-            rewardLabel={adMode === 'life' ? '+1 Lavi' : 'x2 Pwen Nivo'}
-            onReward={async () => {
-              if (adMode === 'life') { await patchUser({ lives: Math.min(5, (userDoc.lives || 0) + 1) }); showToast('+1 Lavi!', 'success'); }
-              else if (adMode === 'double' && result) { await awardPoints(result.basePoints, 'Pub x2 Nivo'); setDoubled(true); showToast(t.play.doubled, 'success'); }
-            }}
-          />
-        </div>
-      );
-    }
-
-    function MissionsPage() {
-      const { userDoc, appConfig, patchUser, awardPoints, pendingReferrals, claimPendingReferrals, t, showToast } = useApp();
-      const [dailyOpen, setDailyOpen] = useState(false);
-      const [wheelOpen, setWheelOpen] = useState(false);
-      const [copied, setCopied] = useState(false);
-      if (!userDoc) return null;
-
-      const m = userDoc.missions || { levelsPlayed: 0, bubblesPopped: 0, adsWatched: 0, claimed: {} };
-      const rw = appConfig.missionRewards || { play3: 150, pop100: 200, watch3: 250 };
-      const list = [
-        { key: 'play3', title: t.missions.m1Title, prog: m.levelsPlayed || 0, tgt: 3, reward: rw.play3 },
-        { key: 'pop100', title: t.missions.m2Title, prog: m.bubblesPopped || 0, tgt: 100, reward: rw.pop100 },
-        { key: 'watch3', title: t.missions.m3Title, prog: m.adsWatched || 0, tgt: 3, reward: rw.watch3 }
-      ];
-
-      const claim = async (item) => {
-        if (m.claimed?.[item.key] || item.prog < item.tgt) return;
-        const g = await awardPoints(item.reward, `Misyon ${item.key}`);
-        await patchUser({ missions: { ...m, claimed: { ...(m.claimed || {}), [item.key]: true } } });
-        showToast(`+${g} pts !`, 'success');
-      };
-
-      return (
-        <div className="px-4 pt-4 pb-24 max-w-md mx-auto space-y-4">
-          <div>
-            <h1 className="text-xl font-black">{t.missions.title}</h1>
-            <p className="text-xs text-purple-200/70">{t.missions.resetInfo}</p>
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <button onClick={() => setDailyOpen(true)} className="neon-card rounded-3xl p-4 text-left space-y-2 active:scale-95">
-              <div className="w-10 h-10 rounded-2xl bg-amber-500/20 flex items-center justify-center"><Icons.Gift className="w-5 h-5 text-amber-300" /></div>
-              <div className="font-bold text-sm">{t.play.dailyChest}</div>
-              <div className="text-[11px] text-amber-300 font-semibold">{t.missions.streak}: {userDoc.streak || 0} j</div>
-            </button>
-            <button onClick={() => setWheelOpen(true)} className="neon-card rounded-3xl p-4 text-left space-y-2 active:scale-95">
-              <div className="w-10 h-10 rounded-2xl bg-fuchsia-500/20 flex items-center justify-center"><Icons.Sparkles className="w-5 h-5 text-fuchsia-300" /></div>
-              <div className="font-bold text-sm">{t.play.luckyWheel}</div>
-              <div className="text-[11px] text-cyan-300 font-semibold">{t.missions.freeSpin}</div>
-            </button>
-          </div>
-
-          <div className="neon-card rounded-3xl p-4 space-y-3">
-            <div className="flex items-center gap-2 font-bold text-sm text-cyan-300"><Icons.Target className="w-4 h-4" /><span>{t.missions.dailyMissions}</span></div>
-            {list.map(it => {
-              const done = Boolean(m.claimed?.[it.key]);
-              const ready = !done && it.prog >= it.tgt;
-              const pct = Math.min(100, Math.round((it.prog / it.tgt) * 100));
-              return (
-                <div key={it.key} className="bg-black/30 rounded-2xl p-3 border border-purple-500/20">
-                  <div className="flex justify-between items-center mb-1.5">
-                    <span className="font-bold text-sm">{it.title}</span>
-                    <span className="text-xs font-black text-amber-300">+{it.reward} pts</span>
-                  </div>
-                  <div className="w-full h-2 rounded-full bg-purple-950 overflow-hidden mb-2">
-                    <div className="h-full bg-gradient-to-r from-fuchsia-500 to-cyan-400" style={{ width: `${pct}%` }} />
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-xs text-purple-200/75">{Math.min(it.prog, it.tgt)} / {it.tgt}</span>
-                    {done ? <span className="text-xs font-bold text-emerald-400">✓ {t.missions.claimed}</span> : (
-                      <button disabled={!ready} onClick={() => claim(it)} className="px-3.5 py-1.5 rounded-xl neon-btn text-xs font-bold">
-                        {ready ? t.missions.claim : t.missions.inProgress}
-                      </button>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="neon-card rounded-3xl p-4 space-y-3">
-            <div className="font-bold text-sm text-fuchsia-300">👥 {t.missions.referralTitle}</div>
-            <p className="text-xs text-purple-200/80">{t.missions.referralDesc}</p>
-            <div className="flex items-center justify-between bg-black/40 border border-purple-500/30 rounded-2xl px-3 py-2.5">
-              <div>
-                <div className="text-[10px] text-purple-300">{t.missions.yourCode}</div>
-                <div className="font-black text-base tracking-wider text-amber-300">{userDoc.referralCode}</div>
-              </div>
-              <button onClick={() => { navigator.clipboard?.writeText(userDoc.referralCode || ''); setCopied(true); setTimeout(() => setCopied(false), 1800); }} className="px-3 py-2 rounded-xl bg-purple-600/40 border border-purple-400/40 text-xs font-bold flex items-center gap-1.5">
-                <Icons.Copy className="w-3.5 h-3.5" /><span>{copied ? t.missions.copied : t.missions.copy}</span>
-              </button>
-            </div>
-            {pendingReferrals.length > 0 && (
-              <button onClick={async () => { const g = await claimPendingReferrals(); if (g > 0) showToast(`+${g} pts !`, 'success'); }} className="gold-btn w-full py-3 rounded-2xl font-bold text-sm text-slate-950">
-                🎁 {t.missions.claimReferral} ({pendingReferrals.length})
-              </button>
-            )}
-          </div>
-          <DailyModal open={dailyOpen} onClose={() => setDailyOpen(false)} />
-          <LuckyWheelModal open={wheelOpen} onClose={() => setWheelOpen(false)} />
-        </div>
-      );
-    }
-
-    function ShopPage() {
-      const { userDoc, appConfig, orders, purchaseShopItem, t, showToast } = useApp();
-      const [mcItem, setMcItem] = useState(null);
-      const [phone, setPhone] = useState('');
-      const [txId, setTxId] = useState('');
-      const [busy, setBusy] = useState(false);
-      if (!userDoc) return null;
-      const items = (appConfig.shopItems || []).filter(i => i.active);
-
-      const buyPts = async (it) => {
-        setBusy(true);
-        try { await purchaseShopItem(it, 'points'); showToast(t.shop.boughtSuccess, 'success'); }
-        catch (e) { showToast(e.message, 'error'); }
-        finally { setBusy(false); }
-      };
-      const buyMc = async (e) => {
-        e.preventDefault();
-        const cp = phone.replace(/\D/g, '');
-        if (cp.length !== 8 || !txId.trim()) { showToast('Nimewo 8 chif ak ID tranzaksyon obligatwa', 'error'); return; }
-        setBusy(true);
-        try {
-          await purchaseShopItem(mcItem, 'moncash', { phone: cp, txId });
-          showToast(t.shop.orderSent, 'success');
-          setMcItem(null); setPhone(''); setTxId('');
-        } catch (ex) { showToast(ex.message, 'error'); }
-        finally { setBusy(false); }
-      };
-
-      return (
-        <div className="px-4 pt-4 pb-24 max-w-md mx-auto space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-xl font-black flex items-center gap-2"><Icons.Bag className="w-5 h-5 text-fuchsia-400" />{t.shop.title}</h1>
-              <p className="text-xs text-purple-200/70">{t.shop.subtitle}</p>
-            </div>
-            <div className="px-3 py-1.5 rounded-2xl neon-card text-xs font-black text-amber-300">{userDoc.points} pts</div>
-          </div>
-
-          <div className="space-y-3">
-            {items.map(it => {
-              const out = it.stock <= 0;
-              return (
-                <div key={it.id} className="neon-card rounded-3xl p-4 space-y-3">
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <div className="font-extrabold text-base">{t.shop.items[it.id] || it.id}</div>
-                      <div className="text-[11px] text-purple-200/70">{out ? t.shop.outOfStock : `${t.shop.inStock}: ${it.stock}`}</div>
-                    </div>
-                    <span className="px-2.5 py-1 rounded-xl bg-amber-500/15 border border-amber-400/35 text-xs font-black text-amber-300">{it.htgPrice} HTG</span>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    <button disabled={out || busy || userDoc.points < it.pointsPrice} onClick={() => buyPts(it)} className="py-2.5 px-3 rounded-2xl bg-purple-600/35 border border-purple-400/40 text-xs font-bold disabled:opacity-40 active:scale-95">
-                      🪙 {it.pointsPrice} pts
-                    </button>
-                    <button disabled={out || busy} onClick={() => setMcItem(it)} className="py-2.5 px-3 rounded-2xl neon-btn text-xs font-bold">
-                      📱 MonCash ({it.htgPrice} G)
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {orders.length > 0 && (
-            <div className="neon-card rounded-3xl p-4 space-y-2">
-              <h3 className="font-bold text-sm text-cyan-300">{t.shop.myOrders}</h3>
-              {orders.map(o => (
-                <div key={o.id} className="flex justify-between items-center text-xs bg-black/30 rounded-2xl p-2.5 border border-purple-500/20">
-                  <div>
-                    <div className="font-bold">{t.shop.items[o.itemId] || o.itemId}</div>
-                    <div className="text-[10px] text-purple-300/70">TX: {o.moncashTxId} • {formatShortDate(o.createdAt)}</div>
-                  </div>
-                  <span className={`px-2 py-0.5 rounded-full font-bold text-[10px] ${o.status === 'delivered' ? 'bg-emerald-500/20 text-emerald-300' : o.status === 'rejected' ? 'bg-rose-500/20 text-rose-300' : 'bg-amber-500/20 text-amber-300'}`}>
-                    {t.wallet.status[o.status] || o.status}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {mcItem && (
-            <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-              <form onSubmit={buyMc} className="neon-card w-full max-w-sm rounded-3xl p-5 space-y-3 relative">
-                <button type="button" onClick={() => setMcItem(null)} className="absolute top-4 right-4 p-1.5 rounded-full bg-white/10"><Icons.X className="w-4 h-4" /></button>
-                <h3 className="font-black text-lg text-fuchsia-300">{t.shop.moncashTitle}</h3>
-                <div className="text-xs font-bold">{t.shop.items[mcItem.id]} — <span className="text-amber-300">{mcItem.htgPrice} HTG</span></div>
-                <div className="bg-black/40 border border-amber-400/40 rounded-2xl p-3 text-xs space-y-1">
-                  <p className="text-purple-200">{t.shop.moncashStep1}</p>
-                  <p className="text-xl font-black text-amber-300 tracking-wider">📱 {appConfig.moncashNumber || '49260222'}</p>
-                </div>
-                <p className="text-xs text-purple-200">{t.shop.moncashStep2}</p>
-                <input type="tel" placeholder={t.shop.yourPhone} value={phone} onChange={e => setPhone(e.target.value)} className="w-full px-4 py-3 rounded-2xl bg-black/40 border border-purple-500/30 text-sm" />
-                <input type="text" placeholder={t.shop.txId} value={txId} onChange={e => setTxId(e.target.value)} className="w-full px-4 py-3 rounded-2xl bg-black/40 border border-purple-500/30 text-sm" />
-                <button disabled={busy} type="submit" className="neon-btn w-full py-3.5 rounded-2xl font-bold">{t.shop.submitOrder}</button>
-              </form>
-            </div>
-          )}
-        </div>
-      );
-    }
-
-    function WalletPage() {
-      const { userDoc, appConfig, getEffectiveDailyCap, transactions, withdrawals, convertPointsToHtg, requestWithdrawal, t, showToast } = useApp();
-      const [ptsIn, setPtsIn] = useState('2000');
-      const [phone, setPhone] = useState('');
-      const [wdAmt, setWdAmt] = useState('100');
-      const [busy, setBusy] = useState(false);
-      if (!userDoc) return null;
-
-      const rate = appConfig.pointsPerHtg || 2000;
-      const minWd = appConfig.minWithdrawalHtg || 100;
-      const cap = getEffectiveDailyCap();
-      const daysOld = getDaysOld(userDoc.createdAt);
-      const withdrewToday = userDoc.lastWithdrawalDate === getHaitiDateKey();
-
-      const onConvert = async () => {
-        const val = Math.floor(Number(ptsIn) || 0);
-        if (val < rate || val > userDoc.points) { showToast(`Min: ${rate} pts`, 'error'); return; }
-        setBusy(true);
-        const ok = await convertPointsToHtg(val);
-        if (ok) showToast(`+${(val / rate).toFixed(2)} HTG !`, 'success');
-        setBusy(false);
-      };
-
-      const onWithdraw = async (e) => {
-        e.preventDefault(); setBusy(true);
-        try { await requestWithdrawal(phone, Number(wdAmt)); showToast('Demann retrè voye!', 'success'); setPhone(''); }
-        catch (ex) { showToast(ex.message, 'error'); }
-        finally { setBusy(false); }
-      };
-
-      return (
-        <div className="px-4 pt-4 pb-24 max-w-md mx-auto space-y-4">
-          <h1 className="text-xl font-black flex items-center gap-2"><Icons.Wallet className="w-5 h-5 text-amber-300" />{t.wallet.title}</h1>
-          <div className="grid grid-cols-2 gap-3">
-            <div className="neon-card rounded-3xl p-4">
-              <div className="text-xs text-purple-200/75">{t.wallet.pointsBal}</div>
-              <div className="text-2xl font-black text-amber-300 mt-1">{userDoc.points || 0}</div>
-              <div className="text-[10px] text-cyan-300 mt-1">{t.wallet.dailyProgress}: {userDoc.dailyPointsEarned || 0}/{cap}</div>
-            </div>
-            <div className="neon-card rounded-3xl p-4">
-              <div className="text-xs text-purple-200/75">{t.wallet.htgBal}</div>
-              <div className="text-2xl font-black text-emerald-400 mt-1">{(userDoc.htgBalance || 0).toFixed(2)} G</div>
-              <div className="text-[10px] text-purple-200/70 mt-1">{rate} pts = 1 HTG</div>
-            </div>
-          </div>
-
-          <div className="neon-card rounded-3xl p-4 space-y-3">
-            <div className="font-bold text-sm text-cyan-300">🔄 {t.wallet.convertTitle}</div>
-            <div className="flex gap-2">
-              <input type="number" value={ptsIn} onChange={e => setPtsIn(e.target.value)} className="flex-1 px-3.5 py-2.5 rounded-2xl bg-black/40 border border-purple-500/30 text-sm font-bold" />
-              <button onClick={() => setPtsIn(String(userDoc.points || 0))} className="px-3 rounded-2xl bg-purple-600/30 border border-purple-400/40 text-xs font-bold">MAX</button>
-            </div>
-            <div className="text-xs text-purple-200">{t.wallet.willReceive}: <b className="text-emerald-400">{(Math.max(0, Number(ptsIn) || 0) / rate).toFixed(2)} HTG</b></div>
-            <button disabled={busy || (userDoc.points || 0) < rate} onClick={onConvert} className="neon-btn w-full py-3 rounded-2xl font-bold text-sm">{t.wallet.convertBtn}</button>
-          </div>
-
-          <form onSubmit={onWithdraw} className="neon-card rounded-3xl p-4 space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="font-bold text-sm text-fuchsia-300">💸 {t.wallet.withdrawTitle}</span>
-              <span className="text-[11px] font-bold text-amber-300">Min: {minWd} HTG</span>
-            </div>
-            <input type="tel" placeholder={t.wallet.moncashPhone} value={phone} onChange={e => setPhone(e.target.value)} className="w-full px-3.5 py-2.5 rounded-2xl bg-black/40 border border-purple-500/30 text-sm" />
-            <input type="number" placeholder={t.wallet.amountHtg} value={wdAmt} onChange={e => setWdAmt(e.target.value)} className="w-full px-3.5 py-2.5 rounded-2xl bg-black/40 border border-purple-500/30 text-sm" />
-            <div className="text-[11px] text-purple-200/75 space-y-0.5">
-              <p className={daysOld < 3 ? 'text-amber-300' : 'text-emerald-300'}>• {t.wallet.ruleAge} ({daysOld}/3 j)</p>
-              <p>• {t.wallet.ruleDaily}</p>
-            </div>
-            <button disabled={busy || daysOld < 3 || withdrewToday || (userDoc.htgBalance || 0) < minWd} type="submit" className="gold-btn w-full py-3 rounded-2xl font-bold text-sm text-slate-950">{t.wallet.withdrawBtn}</button>
-          </form>
-
-          <div className="neon-card rounded-3xl p-4 space-y-2.5">
-            <div className="font-bold text-sm text-purple-200">📜 {t.wallet.history}</div>
-            {withdrawals.map(w => (
-              <div key={w.id} className="bg-black/35 rounded-2xl p-3 border border-purple-500/25 flex justify-between items-center text-xs">
-                <div>
-                  <div className="font-bold">MonCash {w.phone} — {w.amountHtg} HTG</div>
-                  <div className="text-[10px] text-purple-300/70">{formatShortDate(w.createdAt)}</div>
-                  {w.reason && <div className="text-[10px] text-rose-300">{t.wallet.reason}: {w.reason}</div>}
-                </div>
-                <span className={`px-2.5 py-1 rounded-full font-bold text-[10px] ${w.status === 'paid' ? 'bg-emerald-500/20 text-emerald-300' : w.status === 'rejected' ? 'bg-rose-500/20 text-rose-300' : 'bg-amber-500/20 text-amber-300'}`}>
-                  {t.wallet.status[w.status] || w.status}
-                </span>
-              </div>
-            ))}
-            {transactions.slice(0, 12).map(tx => (
-              <div key={tx.id} className="flex justify-between items-center text-xs py-1.5 border-b border-purple-500/15 last:border-0">
-                <div><div className="font-semibold">{tx.details}</div><div className="text-[10px] text-purple-300/60">{formatShortDate(tx.createdAt)}</div></div>
-                <span className="font-black text-cyan-300">{tx.amountLabel}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      );
-    }
-
-    function ProfilePage({ onOpenAdmin }) {
-      const { userDoc, isAdmin, lang, toggleLang, logout, t } = useApp();
-      if (!userDoc) return null;
-      const isVip = (userDoc.vipUntil || 0) > Date.now();
-      const noAds = (userDoc.noAdsUntil || 0) > Date.now();
-      const inv = userDoc.inventory || { bomb: 0, rainbow: 0, laser: 0 };
-
-      return (
-        <div className="px-4 pt-4 pb-24 max-w-md mx-auto space-y-4">
-          <div className="neon-card rounded-3xl p-5 flex items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-fuchsia-500 to-purple-700 flex items-center justify-center"><Icons.User className="w-7 h-7" /></div>
-            <div className="flex-1 min-w-0">
-              <h2 className="text-lg font-black truncate">{userDoc.pseudo}</h2>
-              <p className="text-xs text-purple-200/75 truncate">{userDoc.email}</p>
-              <p className="text-[10px] text-cyan-300 mt-0.5">{t.profile.memberSince}: {formatShortDate(userDoc.createdAt)}</p>
-            </div>
-          </div>
-
-          {(isVip || noAds) && (
-            <div className="flex gap-2">
-              {isVip && <div className="flex-1 rounded-2xl bg-amber-500/15 border border-amber-400/40 p-3 text-xs font-bold text-amber-300">👑 {t.profile.vipActive}</div>}
-              {noAds && <div className="flex-1 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 p-3 text-xs font-bold text-emerald-300">📺 {t.profile.noAdsActive}</div>}
-            </div>
-          )}
-
-          <div className="neon-card rounded-3xl p-4 space-y-3">
-            <h3 className="font-bold text-sm text-cyan-300">{t.profile.stats}</h3>
-            <div className="grid grid-cols-3 gap-2 text-center">
-              <div className="bg-black/35 rounded-2xl p-2.5"><div className="text-lg font-black text-amber-300">{userDoc.level || 1}</div><div className="text-[10px] text-purple-200/75">{t.play.level}</div></div>
-              <div className="bg-black/35 rounded-2xl p-2.5"><div className="text-lg font-black text-fuchsia-300">{userDoc.totalPopped || 0}</div><div className="text-[10px] text-purple-200/75">{t.profile.totalPopped}</div></div>
-              <div className="bg-black/35 rounded-2xl p-2.5"><div className="text-lg font-black text-emerald-300">{userDoc.gamesPlayed || 0}</div><div className="text-[10px] text-purple-200/75">{t.profile.gamesPlayed}</div></div>
-            </div>
-          </div>
-
-          <div className="neon-card rounded-3xl p-4 space-y-3">
-            <h3 className="font-bold text-sm text-fuchsia-300">{t.profile.inventory}</h3>
-            <div className="grid grid-cols-3 gap-2 text-center">
-              <div className="bg-black/35 rounded-2xl p-3"><div className="text-lg">💣</div><div className="font-black">{inv.bomb || 0}</div><div className="text-[10px] text-purple-200/70">{t.play.bomb}</div></div>
-              <div className="bg-black/35 rounded-2xl p-3"><div className="text-lg">🌈</div><div className="font-black">{inv.rainbow || 0}</div><div className="text-[10px] text-purple-200/70">{t.play.rainbow}</div></div>
-              <div className="bg-black/35 rounded-2xl p-3"><div className="text-lg">🎯</div><div className="font-black">{inv.laser || 0}</div><div className="text-[10px] text-purple-200/70">{t.play.laser}</div></div>
-            </div>
-          </div>
-
-          <div className="space-y-2.5">
-            <button onClick={toggleLang} className="w-full py-3.5 px-4 rounded-2xl neon-card flex items-center justify-between font-bold text-sm">
-              <span className="flex items-center gap-2"><Icons.Globe className="w-4 h-4 text-cyan-300" />{t.profile.language}</span>
-              <span className="text-amber-300">{lang === 'ht' ? 'Kreyòl ayisyen 🇭🇹' : 'Français 🇫🇷'}</span>
-            </button>
-            {isAdmin && (
-              <button onClick={onOpenAdmin} className="w-full py-3.5 px-4 rounded-2xl bg-amber-500/20 border border-amber-400/50 text-amber-300 font-black text-sm flex items-center justify-center gap-2">
-                <Icons.Shield className="w-4 h-4" />{t.profile.adminPortal}
-              </button>
-            )}
-            <button onClick={logout} className="w-full py-3.5 px-4 rounded-2xl bg-rose-500/15 border border-rose-500/35 text-rose-300 font-bold text-sm">
-              🚪 {t.profile.logout}
-            </button>
-          </div>
-        </div>
-      );
-    }
-
-    // ==================== DASHBOARD ADMIN (pierreancyto5@gmail.com) ====================
-    function AdminPage({ onExit }) {
-      const { fb, isAdmin, demoMode, appConfig, setAppConfig, setTodayGlobalStats, t, showToast } = useApp();
-      const [sub, setSub] = useState('overview');
-      const [usersList, setUsersList] = useState([]);
-      const [wdList, setWdList] = useState([]);
-      const [ordList, setOrdList] = useState([]);
-      const [statsList, setStatsList] = useState([]);
-      const [fraudList, setFraudList] = useState([]);
-      const [logsList, setLogsList] = useState([]);
-      const [search, setSearch] = useState('');
-      const [wdFilter, setWdFilter] = useState('all');
-      const [cfgForm, setCfgForm] = useState(appConfig);
-      const [rejModal, setRejModal] = useState(null);
-      const [rejReason, setRejReason] = useState('');
-
-      useEffect(() => { setCfgForm(appConfig); }, [appConfig]);
-
-      const loadData = useCallback(async () => {
-        if (!isAdmin) return;
-        if (demoMode || !fb?.configured) {
-          const ds = buildDemoAdminDataset();
-          setUsersList(ds.users); setWdList(ds.withdrawals); setOrdList(ds.orders);
-          setStatsList(ds.dailyStats); setFraudList(ds.fraudAlerts); setLogsList(ds.adminLogs);
-          setTodayGlobalStats(ds.dailyStats[ds.dailyStats.length - 1]);
-          return;
-        }
-        try {
-          const [uS, wS, oS, sS, fS, lS] = await Promise.all([
-            fb.getDocs(fb.query(fb.collection(fb.db, 'users'), fb.limit(100))),
-            fb.getDocs(fb.query(fb.collection(fb.db, 'withdrawals'), fb.orderBy('createdAt', 'desc'), fb.limit(100))),
-            fb.getDocs(fb.query(fb.collection(fb.db, 'shop_orders'), fb.orderBy('createdAt', 'desc'), fb.limit(100))),
-            fb.getDocs(fb.query(fb.collection(fb.db, 'stats_daily'), fb.orderBy('date', 'desc'), fb.limit(30))),
-            fb.getDocs(fb.query(fb.collection(fb.db, 'fraud_alerts'), fb.orderBy('createdAt', 'desc'), fb.limit(50))),
-            fb.getDocs(fb.query(fb.collection(fb.db, 'admin_logs'), fb.orderBy('createdAt', 'desc'), fb.limit(50)))
-          ]);
-          setUsersList(uS.docs.map(d => ({ id: d.id, ...d.data() })));
-          setWdList(wS.docs.map(d => ({ id: d.id, ...d.data() })));
-          setOrdList(oS.docs.map(d => ({ id: d.id, ...d.data() })));
-          const stArr = sS.docs.map(d => ({ id: d.id, ...d.data() })).reverse();
-          setStatsList(stArr);
-          setTodayGlobalStats(stArr.find(x => x.date === getHaitiDateKey()) || null);
-          setFraudList(fS.docs.map(d => ({ id: d.id, ...d.data() })));
-          setLogsList(lS.docs.map(d => ({ id: d.id, ...d.data() })));
-        } catch (e) { showToast(e.message, 'error'); }
-      }, [isAdmin, demoMode, fb, setTodayGlobalStats, showToast]);
-
-      useEffect(() => { loadData(); }, [loadData]);
-
-      if (!isAdmin) {
-        return (
-          <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center space-y-4">
-            <Icons.Shield className="w-16 h-16 text-rose-500" />
-            <h1 className="text-xl font-black text-rose-400">Accès Refusé (403)</h1>
-            <p className="text-xs text-purple-200/75">Réservé uniquement à {ADMIN_EMAIL}.</p>
-            <button onClick={onExit} className="neon-btn px-6 py-3 rounded-2xl font-bold text-sm">Retour</button>
-          </div>
-        );
-      }
-
-      const writeLog = async (action, details) => {
-        const entry = { adminEmail: ADMIN_EMAIL, action, details, createdAt: (demoMode || !fb?.configured) ? Date.now() : fb.serverTimestamp() };
-        setLogsList(p => [{ id: 'l_' + Date.now(), ...entry }, ...p]);
-        if (!demoMode && fb?.configured) await fb.addDoc(fb.collection(fb.db, 'admin_logs'), entry).catch(() => {});
-      };
-
-      const todayKey = getHaitiDateKey();
-      const todayStat = statsList.find(s => s.date === todayKey) || statsList[statsList.length - 1] || {};
-      const revPerAd = cfgForm.estRevenuePerAdHtg || 0.45;
-      const sumS = (arr) => arr.reduce((a, s) => {
-        const r = (s.adViews || 0) * revPerAd, h = s.htgDistributed || 0;
-        return { rev: a.rev + r, htg: a.htg + h, pts: a.pts + (s.pointsDistributed || 0), profit: a.profit + (r - h) };
-      }, { rev: 0, htg: 0, pts: 0, profit: 0 });
-      const dayT = sumS([todayStat]), weekT = sumS(statsList.slice(-7)), monthT = sumS(statsList.slice(-30));
-      const ratio = dayT.rev > 0 ? (dayT.htg / dayT.rev) * 100 : 0;
-      const alertOn = dayT.rev > 0 && ratio > (cfgForm.maxPayoutPercent || 60);
-
-      const toggleSuspend = async (u) => {
-        const nxt = !u.isSuspended;
-        setUsersList(p => p.map(x => x.uid === u.uid ? { ...x, isSuspended: nxt } : x));
-        if (!demoMode && fb?.configured) await fb.updateDoc(fb.doc(fb.db, 'users', u.uid), { isSuspended: nxt });
-        await writeLog(nxt ? 'SUSPEND' : 'ACTIVATE', `${u.pseudo} (${u.uid})`);
-        showToast('Statut mis à jour', 'success');
-      };
-
-      const adjBal = async (u, field, delta) => {
-        const reason = window.prompt('Justification obligatoire :');
-        if (!reason) return;
-        const val = Math.max(0, Number(((u[field] || 0) + delta).toFixed(2)));
-        setUsersList(p => p.map(x => x.uid === u.uid ? { ...x, [field]: val } : x));
-        if (!demoMode && fb?.configured) await fb.updateDoc(fb.doc(fb.db, 'users', u.uid), { [field]: val });
-        await writeLog('ADJUST_BAL', `${u.pseudo} ${field} ${delta > 0 ? '+' : ''}${delta} (${reason})`);
-        showToast('Solde ajusté', 'success');
-      };
-
-      const approveWd = async (w) => {
-        setWdList(p => p.map(x => x.id === w.id ? { ...x, status: 'paid' } : x));
-        if (!demoMode && fb?.configured) await fb.updateDoc(fb.doc(fb.db, 'withdrawals', w.id), { status: 'paid' });
-        await writeLog('APPROVE_WD', `${w.amountHtg} HTG → ${w.phone} (${w.pseudo})`);
-        showToast('Payé !', 'success');
-      };
-
-      const submitRejectWd = async () => {
-        if (!rejModal) return;
-        const w = rejModal;
-        setWdList(p => p.map(x => x.id === w.id ? { ...x, status: 'rejected', reason: rejReason } : x));
-        if (!demoMode && fb?.configured) {
-          await fb.updateDoc(fb.doc(fb.db, 'withdrawals', w.id), { status: 'rejected', reason: rejReason });
-          const u = usersList.find(x => x.uid === w.uid);
-          if (u) await fb.updateDoc(fb.doc(fb.db, 'users', w.uid), { htgBalance: Number(((u.htgBalance || 0) + w.amountHtg).toFixed(2)) });
-        }
-        await writeLog('REJECT_WD', `${w.amountHtg} HTG (${w.pseudo}): ${rejReason}`);
-        setRejModal(null); setRejReason(''); showToast('Refusé & remboursé', 'info');
-      };
-
-      const exportCsv = () => {
-        const csv = [['ID,Pseudo,Tel,HTG,Statut,Date'], ...wdList.map(w => `${w.id},${w.pseudo},${w.phone},${w.amountHtg},${w.status},${formatShortDate(w.createdAt)}`)].join('\n');
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-        a.download = `retraits_${todayKey}.csv`; a.click();
-      };
-
-      const approveOrder = async (o) => {
-        setOrdList(p => p.map(x => x.id === o.id ? { ...x, status: 'delivered' } : x));
-        if (!demoMode && fb?.configured) {
-          await fb.updateDoc(fb.doc(fb.db, 'shop_orders', o.id), { status: 'delivered' });
-          const u = usersList.find(x => x.uid === o.uid);
-          if (u) {
-            const inv = { ...(u.inventory || { bomb: 0, rainbow: 0, laser: 0 }) };
-            const patch = {}, q = o.qty || 3;
-            if (o.itemId === 'lives_5') patch.lives = Math.min(10, (u.lives || 0) + 5);
-            if (o.itemId === 'bomb_3') patch.inventory = { ...inv, bomb: (inv.bomb || 0) + q };
-            if (o.itemId === 'rainbow_3') patch.inventory = { ...inv, rainbow: (inv.rainbow || 0) + q };
-            if (o.itemId === 'laser_3') patch.inventory = { ...inv, laser: (inv.laser || 0) + q };
-            if (o.itemId === 'wheel_3') patch.wheelExtraSpins = (u.wheelExtraSpins || 0) + q;
-            if (o.itemId === 'vip_7d') patch.vipUntil = Math.max(Date.now(), u.vipUntil || 0) + 7 * 86400000;
-            if (o.itemId === 'noads_30d') patch.noAdsUntil = Math.max(Date.now(), u.noAdsUntil || 0) + 30 * 86400000;
-            await fb.updateDoc(fb.doc(fb.db, 'users', o.uid), patch);
-          }
-        }
-        await writeLog('DELIVER_ORDER', `${o.itemId} → ${o.pseudo}`);
-        showToast('Livré !', 'success');
-      };
-
-      const saveSettings = async () => {
-        setAppConfig(cfgForm);
-        if (demoMode || !fb?.configured) localStorage.setItem('bb_demo_config', JSON.stringify(cfgForm));
-        else await fb.setDoc(fb.doc(fb.db, 'config', 'app'), cfgForm, { merge: true });
-        await writeLog('SAVE_SETTINGS', 'Paramètres mis à jour');
-        showToast('Enregistré !', 'success');
-      };
-
-      const updateShopItemField = (idx, field, val) => {
-        const next = cfgForm.shopItems.map((it, i) => i === idx ? { ...it, [field]: val } : it);
-        setCfgForm({ ...cfgForm, shopItems: next });
-      };
-
-      const filteredU = usersList.filter(u => (u.pseudo || '').toLowerCase().includes(search.toLowerCase()) || (u.email || '').toLowerCase().includes(search.toLowerCase()));
-      const filteredW = wdList.filter(w => wdFilter === 'all' ? true : w.status === wdFilter);
-
-      return (
-        <div className="px-3 pt-3 pb-16 max-w-2xl mx-auto space-y-4">
-          <div className="flex items-center justify-between">
-            <button onClick={onExit} className="px-3 py-2 rounded-xl neon-card text-xs font-bold flex items-center gap-1"><Icons.Back className="w-4 h-4" />Jeu</button>
-            <h1 className="font-black text-base text-amber-300 flex items-center gap-1.5"><Icons.Shield className="w-4 h-4" />{t.admin.title}</h1>
-            <button onClick={() => { const ds = buildDemoAdminDataset(); setUsersList(ds.users); setWdList(ds.withdrawals); setOrdList(ds.orders); setStatsList(ds.dailyStats); setFraudList(ds.fraudAlerts); setLogsList(ds.adminLogs); showToast('Données démo chargées', 'success'); }} className="px-2.5 py-2 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-[11px] font-bold text-cyan-200">Démo</button>
-          </div>
-
-          {alertOn && (
-            <div className="rounded-2xl bg-rose-600/25 border-2 border-rose-500 p-3 text-xs font-bold text-rose-200 flex items-start gap-2 animate-pulse">
-              <Icons.Alert className="w-5 h-5 text-rose-400 shrink-0" />
-              <span>{t.admin.profitAlert} ({ratio.toFixed(0)}% &gt; {cfgForm.maxPayoutPercent}%)</span>
-            </div>
-          )}
-
-          <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-            {[['overview', t.admin.overview], ['users', t.admin.users], ['withdrawals', t.admin.withdrawals], ['orders', t.admin.orders], ['settings', t.admin.settings], ['logs', t.admin.logs]].map(([id, lbl]) => (
-              <button key={id} onClick={() => setSub(id)} className={`px-3 py-2 rounded-xl text-xs font-bold shrink-0 ${sub === id ? 'neon-btn' : 'neon-card text-purple-200'}`}>{lbl}</button>
-            ))}
-          </div>
-
-          {sub === 'overview' && (
-            <div className="space-y-3">
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                <div className="neon-card rounded-2xl p-3"><div className="text-[10px] text-purple-300">Utilisateurs</div><div className="text-xl font-black">{usersList.length}</div><div className="text-[10px] text-emerald-300">Actifs: {usersList.filter(u => u.lastActiveDate === todayKey).length}</div></div>
-                <div className="neon-card rounded-2xl p-3"><div className="text-[10px] text-purple-300">Rev. Pubs (J)</div><div className="text-xl font-black text-cyan-300">{dayT.rev.toFixed(1)} G</div><div className="text-[10px] text-purple-200">{todayStat.adViews || 0} vues</div></div>
-                <div className="neon-card rounded-2xl p-3"><div className="text-[10px] text-purple-300">HTG Sortis (J)</div><div className="text-xl font-black text-amber-300">{dayT.htg.toFixed(1)} G</div><div className="text-[10px] text-purple-200">{dayT.pts} pts</div></div>
-                <div className="neon-card rounded-2xl p-3"><div className="text-[10px] text-purple-300">Profit (J/7j/30j)</div><div className={`text-lg font-black ${dayT.profit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>{dayT.profit.toFixed(1)} G</div><div className="text-[10px] text-purple-200">{weekT.profit.toFixed(0)} | {monthT.profit.toFixed(0)}</div></div>
-              </div>
-
-              <div className="neon-card rounded-3xl p-4 space-y-2">
-                <div className="text-xs font-bold text-cyan-300">Revenus Pubs (cyan) vs HTG Distribués (rose) - 7j</div>
-                <div className="flex items-end gap-2 h-28 pt-3">
-                  {statsList.slice(-7).map(s => {
-                    const rev = (s.adViews || 0) * revPerAd, htg = s.htgDistributed || 0, maxV = Math.max(200, rev, htg);
-                    return (
-                      <div key={s.date} className="flex-1 flex flex-col items-center gap-1 h-full justify-end">
-                        <div className="w-full flex gap-0.5 items-end justify-center h-20">
-                          <div className="w-2.5 bg-cyan-400 rounded-t" style={{ height: `${Math.min(100, (rev / maxV) * 100)}%` }} />
-                          <div className="w-2.5 bg-fuchsia-500 rounded-t" style={{ height: `${Math.min(100, (htg / maxV) * 100)}%` }} />
-                        </div>
-                        <span className="text-[9px] text-purple-300">{s.date.slice(5)}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="neon-card rounded-3xl p-4 space-y-2">
-                <div className="text-xs font-bold text-rose-300">Signaux Anti-Triche ({fraudList.length})</div>
-                {fraudList.map(f => (
-                  <div key={f.id} className="bg-rose-500/10 border border-rose-500/30 rounded-xl p-2.5 text-xs">
-                    <div className="font-bold">{f.pseudo} — {f.type}</div>
-                    <div className="text-[11px] text-rose-200/80">{f.details}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {sub === 'users' && (
-            <div className="space-y-3">
-              <input type="text" placeholder="Rechercher pseudo ou email..." value={search} onChange={e => setSearch(e.target.value)} className="w-full px-4 py-2.5 rounded-2xl neon-card text-sm" />
-              {filteredU.map(u => (
-                <div key={u.uid} className="neon-card rounded-2xl p-3 space-y-2 text-xs">
-                  <div className="flex justify-between">
-                    <div>
-                      <div className="font-black text-sm">{u.pseudo} {u.isSuspended && <span className="text-rose-400">(SUSPENDU)</span>}</div>
-                      <div className="text-[11px] text-purple-300/75">{u.email} • Niv {u.level}</div>
-                      <div className="text-[10px] text-purple-300/60">Appareil: {u.deviceFingerprint}</div>
-                    </div>
-                    <div className="text-right"><div className="font-bold text-amber-300">{u.points} pts</div><div className="font-bold text-emerald-400">{u.htgBalance} HTG</div></div>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    <button onClick={() => adjBal(u, 'points', 500)} className="px-2.5 py-1 rounded-lg bg-purple-600/40 font-bold">+500 pts</button>
-                    <button onClick={() => adjBal(u, 'htgBalance', 50)} className="px-2.5 py-1 rounded-lg bg-emerald-600/40 font-bold">+50 HTG</button>
-                    <button onClick={() => toggleSuspend(u)} className={`px-2.5 py-1 rounded-lg font-bold ${u.isSuspended ? 'bg-emerald-500/30 text-emerald-200' : 'bg-rose-500/30 text-rose-200'}`}>{u.isSuspended ? 'Réactiver' : 'Suspendre'}</button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {sub === 'withdrawals' && (
-            <div className="space-y-3">
-              <div className="flex justify-between items-center gap-2">
-                <div className="flex gap-1">{['all', 'pending', 'paid', 'rejected'].map(st => (
-                  <button key={st} onClick={() => setWdFilter(st)} className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold ${wdFilter === st ? 'neon-btn' : 'neon-card'}`}>{st}</button>
-                ))}</div>
-                <button onClick={exportCsv} className="px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-xs font-bold flex items-center gap-1"><Icons.Download className="w-3.5 h-3.5" />CSV</button>
-              </div>
-              {filteredW.map(w => (
-                <div key={w.id} className="neon-card rounded-2xl p-3 space-y-2 text-xs">
-                  <div className="flex justify-between">
-                    <div><div className="font-black text-sm">{w.pseudo} — {w.amountHtg} HTG</div><div className="text-cyan-300 font-bold">MonCash: {w.phone}</div><div className="text-[10px] text-purple-300/70">{formatShortDate(w.createdAt)}</div></div>
-                    <span className="font-bold uppercase text-amber-300">{w.status}</span>
-                  </div>
-                  {w.status === 'pending' && (
-                    <div className="flex gap-2">
-                      <button onClick={() => approveWd(w)} className="flex-1 py-2 rounded-xl bg-emerald-600 font-bold">✓ Valider (Payé)</button>
-                      <button onClick={() => setRejModal(w)} className="flex-1 py-2 rounded-xl bg-rose-600 font-bold">✕ Refuser</button>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
-
-          {sub === 'orders' && (
-            <div className="space-y-2.5">
-              {ordList.map(o => (
-                <div key={o.id} className="neon-card rounded-2xl p-3 space-y-2 text-xs">
-                  <div className="flex justify-between">
-                    <div><div className="font-black">{o.pseudo} — {o.itemId}</div><div className="text-amber-300 font-bold">{o.amountHtg} HTG • Tel: {o.phone}</div><div className="text-cyan-300">TX ID: {o.moncashTxId}</div></div>
-                    <span className="font-bold">{o.status}</span>
-                  </div>
-                  {o.status === 'pending' && <button onClick={() => approveOrder(o)} className="w-full py-2 rounded-xl bg-emerald-600 font-bold">✓ Valider & Livrer automatiquement</button>}
-                </div>
-              ))}
-            </div>
-          )}
-
-          {sub === 'settings' && (
-            <div className="neon-card rounded-3xl p-4 space-y-3 text-xs">
-              <div className="grid grid-cols-2 gap-2.5">
-                <label className="space-y-1"><span>Points / 1 HTG</span><input type="number" value={cfgForm.pointsPerHtg} onChange={e => setCfgForm({ ...cfgForm, pointsPerHtg: Number(e.target.value) })} className="w-full px-3 py-2 rounded-xl bg-black/40 border border-purple-500/30" /></label>
-                <label className="space-y-1"><span>Plafond pts / jour</span><input type="number" value={cfgForm.dailyPointsCap} onChange={e => setCfgForm({ ...cfgForm, dailyPointsCap: Number(e.target.value) })} className="w-full px-3 py-2 rounded-xl bg-black/40 border border-purple-500/30" /></label>
-                <label className="space-y-1"><span>Retrait min (HTG)</span><input type="number" value={cfgForm.minWithdrawalHtg} onChange={e => setCfgForm({ ...cfgForm, minWithdrawalHtg: Number(e.target.value) })} className="w-full px-3 py-2 rounded-xl bg-black/40 border border-purple-500/30" /></label>
-                <label className="space-y-1"><span>Rev. estimé / pub</span><input type="number" step="0.05" value={cfgForm.estRevenuePerAdHtg} onChange={e => setCfgForm({ ...cfgForm, estRevenuePerAdHtg: Number(e.target.value) })} className="w-full px-3 py-2 rounded-xl bg-black/40 border border-purple-500/30" /></label>
-                <label className="space-y-1"><span>Seuil alerte payout (%)</span><input type="number" value={cfgForm.maxPayoutPercent} onChange={e => setCfgForm({ ...cfgForm, maxPayoutPercent: Number(e.target.value) })} className="w-full px-3 py-2 rounded-xl bg-black/40 border border-purple-500/30" /></label>
-                <label className="space-y-1"><span>MonCash du jeu</span><input type="text" value={cfgForm.moncashNumber} onChange={e => setCfgForm({ ...cfgForm, moncashNumber: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-black/40 border border-purple-500/30" /></label>
-                <label className="space-y-1"><span>Bonus parrain (pts)</span><input type="number" value={cfgForm.referralBonusPoints} onChange={e => setCfgForm({ ...cfgForm, referralBonusPoints: Number(e.target.value) })} className="w-full px-3 py-2 rounded-xl bg-black/40 border border-purple-500/30" /></label>
-                <label className="space-y-1"><span>Max parrainages</span><input type="number" value={cfgForm.referralMaxCount} onChange={e => setCfgForm({ ...cfgForm, referralMaxCount: Number(e.target.value) })} className="w-full px-3 py-2 rounded-xl bg-black/40 border border-purple-500/30" /></label>
-              </div>
-              <label className="block space-y-1"><span>ID Éditeur Pubs (ca-pub-...)</span><input type="text" placeholder="ca-pub-xxxxxxxxxxxxxxxx" value={cfgForm.adPublisherId || ''} onChange={e => setCfgForm({ ...cfgForm, adPublisherId: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-black/40 border border-purple-500/30" /></label>
-              <label className="block space-y-1"><span>Annonce globale</span><textarea rows={2} value={cfgForm.announcement || ''} onChange={e => setCfgForm({ ...cfgForm, announcement: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-black/40 border border-purple-500/30" /></label>
-              <label className="flex items-center gap-2 font-bold text-rose-300">
-                <input type="checkbox" checked={Boolean(cfgForm.maintenanceMode)} onChange={e => setCfgForm({ ...cfgForm, maintenanceMode: e.target.checked })} />
-                <span>Activer Mode Maintenance</span>
-              </label>
-
-              <div className="pt-2 border-t border-purple-500/20 space-y-2">
-                <div className="font-bold text-cyan-300">Prix & Stock Boutique</div>
-                {(cfgForm.shopItems || []).map((it, idx) => (
-                  <div key={it.id} className="grid grid-cols-4 gap-1.5 items-center bg-black/30 p-2 rounded-xl">
-                    <span className="font-bold truncate">{it.id}</span>
-                    <input type="number" value={it.pointsPrice} onChange={e => updateShopItemField(idx, 'pointsPrice', Number(e.target.value))} className="px-2 py-1 rounded bg-black/50 border border-purple-500/30" title="Pts" />
-                    <input type="number" value={it.htgPrice} onChange={e => updateShopItemField(idx, 'htgPrice', Number(e.target.value))} className="px-2 py-1 rounded bg-black/50 border border-purple-500/30" title="HTG" />
-                    <div className="flex items-center gap-1">
-                      <input type="number" value={it.stock} onChange={e => updateShopItemField(idx, 'stock', Number(e.target.value))} className="w-12 px-1.5 py-1 rounded bg-black/50 border border-purple-500/30" title="Stock" />
-                      <input type="checkbox" checked={it.active} onChange={e => updateShopItemField(idx, 'active', e.target.checked)} />
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <button onClick={saveSettings} className="neon-btn w-full py-3 rounded-2xl font-bold text-sm">💾 Enregistrer tous les paramètres</button>
-            </div>
-          )}
-
-          {sub === 'logs' && (
-            <div className="space-y-2">
-              {logsList.map(l => (
-                <div key={l.id} className="neon-card rounded-2xl p-3 text-xs">
-                  <div className="font-black text-amber-300">{l.action}</div>
-                  <div className="text-purple-100">{l.details}</div>
-                  <div className="text-[10px] text-purple-300/60">{l.adminEmail} • {formatShortDate(l.createdAt)}</div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {rejModal && (
-            <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
-              <div className="neon-card w-full max-w-sm rounded-3xl p-5 space-y-3">
-                <h3 className="font-bold text-rose-300">Motif du refus</h3>
-                <input type="text" placeholder="Ex: Numéro MonCash invalide" value={rejReason} onChange={e => setRejReason(e.target.value)} className="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-purple-500/30 text-sm" />
-                <div className="flex gap-2">
-                  <button onClick={() => setRejModal(null)} className="flex-1 py-2.5 rounded-xl bg-white/10 text-xs font-bold">Annuler</button>
-                  <button onClick={submitRejectWd} className="flex-1 py-2.5 rounded-xl bg-rose-600 text-xs font-bold">Confirmer Refus</button>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      );
-    }
-
-    // ==================== NAVIGATION & SHELL PRINCIPAL ====================
-    function Navbar({ tab, setTab }) {
-      const { t } = useApp();
-      const items = [
-        { id: 'play', label: t.nav.play, Icon: Icons.Gamepad },
-        { id: 'missions', label: t.nav.missions, Icon: Icons.Target },
-        { id: 'shop', label: t.nav.shop, Icon: Icons.Bag },
-        { id: 'wallet', label: t.nav.wallet, Icon: Icons.Wallet },
-        { id: 'profile', label: t.nav.profile, Icon: Icons.User }
-      ];
-      return (
-        <nav className="fixed bottom-0 left-0 right-0 z-40 bg-[#0d051c]/95 backdrop-blur-md border-t border-purple-500/25 px-1">
-          <div className="max-w-md mx-auto flex justify-around items-center h-16">
-            {items.map(({ id, label, Icon }) => {
-              const active = tab === id;
-              return (
-                <button key={id} onClick={() => setTab(id)} className={`flex flex-col items-center justify-center w-16 py-1 rounded-xl transition-all ${active ? 'text-fuchsia-400 scale-105' : 'text-purple-200/60'}`}>
-                  <div className={`p-1.5 rounded-xl ${active ? 'bg-fuchsia-500/20 shadow-[0_0_12px_rgba(236,72,153,0.4)]' : ''}`}><Icon className="w-5 h-5" /></div>
-                  <span className="text-[11px] font-semibold mt-0.5 leading-none">{label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </nav>
-      );
-    }
-
-    function MainShell() {
-      const { authUser, userDoc, isAdmin, appConfig, lang, toggleLang, loading, toast, t } = useApp();
-      const [tab, setTab] = useState('play');
-      const [adminView, setAdminView] = useState(() => window.location.pathname === '/admin' || window.location.hash === '#admin');
-
-      if (loading) {
-        return <div className="min-h-screen flex items-center justify-center"><div className="w-10 h-10 rounded-full border-4 border-fuchsia-500 border-t-transparent animate-spin" /></div>;
-      }
-      if (!authUser || !userDoc) return <AuthScreen />;
-      if (userDoc.isSuspended) {
-        return (
-          <div className="min-h-screen flex items-center justify-center p-6 text-center">
-            <div className="neon-card rounded-3xl p-6 max-w-sm space-y-3">
-              <Icons.Shield className="w-12 h-12 text-rose-500 mx-auto" />
-              <p className="font-bold text-rose-300">{t.auth.suspended}</p>
-            </div>
-          </div>
-        );
-      }
-      if (appConfig.maintenanceMode && !isAdmin) {
-        return (
-          <div className="min-h-screen flex items-center justify-center p-6 text-center">
-            <div className="neon-card rounded-3xl p-6 max-w-sm space-y-3">
-              <Icons.Alert className="w-12 h-12 text-amber-400 mx-auto" />
-              <h2 className="font-black text-lg">{t.admin.maintenanceTitle}</h2>
-              <p className="text-xs text-purple-200/80">{t.admin.maintenanceMsg}</p>
-            </div>
-          </div>
-        );
-      }
-
-      if (adminView) {
-        return (
-          <div className="min-h-screen bg-[#090414]">
-            <AdminPage onExit={() => { setAdminView(false); window.history.replaceState(null, '', '/'); }} />
-            {toast && <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl neon-card text-xs font-bold border-fuchsia-400/60">{toast.msg}</div>}
-          </div>
-        );
-      }
-
-      return (
-        <div className="min-h-screen bg-[#090414]">
-          <header className="sticky top-0 z-30 bg-[#0d051c]/90 backdrop-blur-md border-b border-purple-500/20 px-3 py-2">
-            <div className="max-w-md mx-auto flex items-center justify-between">
-              <div className="font-black text-sm bg-gradient-to-r from-fuchsia-400 to-amber-300 bg-clip-text text-transparent">Bubble Blast Gourdes</div>
-              <div className="flex items-center gap-2">
-                <span className="px-2.5 py-1 rounded-xl bg-amber-500/15 border border-amber-400/35 text-[11px] font-black text-amber-300">{userDoc.points || 0} pts</span>
-                <span className="px-2.5 py-1 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-[11px] font-black text-emerald-300">{(userDoc.htgBalance || 0).toFixed(1)} G</span>
-                <button onClick={toggleLang} className="px-2 py-1 rounded-xl bg-purple-800/60 border border-purple-400/30 text-[10px] font-bold">{lang === 'ht' ? 'HT' : 'FR'}</button>
-              </div>
-            </div>
-            {appConfig.announcement && (
-              <div className="max-w-md mx-auto mt-1.5 px-2.5 py-1 rounded-xl bg-fuchsia-500/15 border border-fuchsia-400/30 text-[11px] text-fuchsia-200 truncate">
-                📢 {appConfig.announcement}
-              </div>
-            )}
-          </header>
-
-          {tab === 'play' && <PlayPage />}
-          {tab === 'missions' && <MissionsPage />}
-          {tab === 'shop' && <ShopPage />}
-          {tab === 'wallet' && <WalletPage />}
-          {tab === 'profile' && <ProfilePage onOpenAdmin={() => setAdminView(true)} />}
-
-          <Navbar tab={tab} setTab={setTab} />
-
-          {toast && (
-            <div className={`fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl text-xs font-bold shadow-lg ${toast.type === 'error' ? 'bg-rose-600' : toast.type === 'success' ? 'bg-emerald-600' : 'bg-purple-700'}`}>
-              {toast.msg}
-            </div>
-          )}
-        </div>
-      );
-    }
-
-    function App() {
-      return <AppProvider><MainShell /></AppProvider>;
-    }
-
-    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-  </script>
-</body>
-</html>
-```
+                <h2 className={`text-2xl 
